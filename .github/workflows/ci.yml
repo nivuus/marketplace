@@ -25,6 +25,17 @@ jobs:
       # requirements.txt pins pytest-homeassistant, which requires
       # Python >= 3.14.2. The socle's 3.12 default cannot install it.
       python-version: "3.14"
+  package:
+    # The engine's idempotence harness, with home-manager installed first
+    # (resolved from requires.packages by check-idempotence.sh).
+    uses: nivuus/.github/.github/workflows/ci-package.yml@main
+  hassfest:
+    # Home Assistant's own manifest validator: requirements, dependencies of
+    # every imported component, key order, translations.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
 
   dependabot-auto-merge:
     uses: nivuus/.github/.github/workflows/dependabot-auto-merge.yml@main

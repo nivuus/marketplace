@@ -10,6 +10,10 @@ jobs:
     uses: nivuus/.github/.github/workflows/policy.yml@main
   security:
     uses: nivuus/.github/.github/workflows/security.yml@main
+    with:
+      # requirements.txt pins pytest-homeassistant, which requires
+      # Python >= 3.14.2. The socle's 3.12 default cannot resolve it.
+      python-version: "3.14"
   node:
     uses: nivuus/.github/.github/workflows/ci-node.yml@main
     with:
@@ -22,6 +26,9 @@ jobs:
       # points at the conventional "tests" location anyway; ci-python.yml
       # treats "no tests collected" (pytest exit 5) as success.
       test-paths: tests
+      # requirements.txt pins pytest-homeassistant, which requires
+      # Python >= 3.14.2. The socle's 3.12 default cannot install it.
+      python-version: "3.14"
 
   dependabot-auto-merge:
     uses: nivuus/.github/.github/workflows/dependabot-auto-merge.yml@main

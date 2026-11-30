@@ -21,10 +21,6 @@ jobs:
   python:
     uses: nivuus/.github/.github/workflows/ci-python.yml@main
     with:
-      # No tests/ directory exists yet: custom_components/docker_marketplace
-      # is a Home Assistant integration with no pytest suite. test-paths
-      # points at the conventional "tests" location anyway; ci-python.yml
-      # treats "no tests collected" (pytest exit 5) as success.
       test-paths: tests
       # requirements.txt pins pytest-homeassistant, which requires
       # Python >= 3.14.2. The socle's 3.12 default cannot install it.
